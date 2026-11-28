@@ -98,15 +98,17 @@ function sendDirectEmail() {
         message: messageText
     };
 
-    window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+  window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
         .then(() => {
             statusNote.style.color = "#00695c";
             statusNote.textContent = "စာပို့ပြီးပါပြီ! ကျေးဇူးတင်ပါတယ် ✨❄️";
             messageInput.value = "";
         })
-        .catch(() => {
+        .catch((error) => {
+            console.error("EmailJS Error:", error);
+            const reason = (error && (error.text || error.message)) ? (error.text || error.message) : "Unknown error";
             statusNote.style.color = "#d32f2f";
-            statusNote.textContent = "စာပို့မရပါ။ Template variable ({{message}}) နှင့် အင်တာနက်လိုင်းကို ပြန်စစ်ဆေးပါ။";
+            statusNote.textContent = "စာပို့မရပါ (" + reason + ")။";
         })
         .finally(() => {
             sendBtn.disabled = false;
