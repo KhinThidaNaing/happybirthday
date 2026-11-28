@@ -1,7 +1,7 @@
  // EmailJS Configuration
 const EMAILJS_PUBLIC_KEY = "JdFDz6JARhlHQZt0v";
 const EMAILJS_SERVICE_ID = "service_17wswvp";
-const EMAILJS_TEMPLATE_ID = "template_y0ufwh9";
+const EMAILJS_TEMPLATE_ID = "template_rk6yyxj";
 const RECIPIENT_EMAIL = "laynge433@gmail.com";
 
 // EmailJS SDK ကို script.js မှ တိုက်ရိုက် load လုပ်ပြီး initialize လုပ်ခြင်း
