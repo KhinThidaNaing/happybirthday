@@ -1,0 +1,166 @@
+ <!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Special Gift 🎂</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ================= LOGIN SCREEN ================= -->
+    <section id="login-screen" class="screen active">
+        <div class="login-card">
+            <h2>🔒 လျှို့ဝှက်မွေးနေ့လက်ဆောင်</h2>
+            <p class="subtitle">ရှေ့ဆက်ရန် အချက်အလက်များ ဖြည့်သွင်းပါ</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Username ရိုက်ထည့်ပါ..." required autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Password ရိုက်ထည့်ပါ..." required>
+                </div>
+
+                <button type="submit" class="btn-primary">ဝင်မည် ✨</button>
+            </form>
+
+            <!-- Hint Box -->
+            <div id="hint-box" class="hint-container hidden">
+                <div class="dolphin-anim">🐬</div>
+                <p id="hint-text"><strong>Hint:</strong> ရေထဲမှာ ခုန်ပေါက်ကူးခတ်တတ်တဲ့ ဉာဏ်ရည်ထက်မြက်တဲ့ သတ္တဝါလေးရဲ့ အင်္ဂလိပ်နာမည် (အစစာလုံး အကြီး) ဖြစ်ပါတယ်။</p>
+            </div>
+            <p id="error-msg" class="error-text"></p>
+        </div>
+    </section>
+
+    <!-- ================= MAIN WEBSITE ================= -->
+    <main id="main-content" class="hidden">
+        
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <button class="nav-btn active" onclick="showPage('starwars')">🌌 Star Wars</button>
+            <button class="nav-btn" onclick="showPage('frozen')">❄️ Frozen</button>
+            <button class="nav-btn" onclick="showPage('daisy')">🌼 Birthday</button>
+        </nav>
+
+        <!-- PAGE 1: STAR WARS THEME -->
+        <section id="page-starwars" class="theme-page active">
+            <!-- Space Background Animations -->
+            <div class="stars"></div>
+            <div class="shooting-stars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="planet-orbit">
+                <div class="death-star"></div>
+            </div>
+
+            <div class="sw-content">
+                <div class="lightsaber-container">
+                    <div class="saber-hilt"></div>
+                    <div class="lightsaber-glow"></div>
+                </div>
+                
+                <h1 class="sw-title">MAY THE FORCE BE WITH YOU</h1>
+                
+                <div class="sw-crawl-box">
+                    <p class="sw-wish">“မွေးနေ့မှာပျော်ရွှင်ပါစေ ကောင်မလေးရေ….”</p>
+                </div>
+
+                <div class="space-fleet">
+                    <span class="ship s1">🚀</span>
+                    <span class="ship s2">🛸</span>
+                </div>
+
+                <button class="next-btn sw-btn" onclick="showPage('frozen')">နောက်တစ်မျက်နှာသို့ ➔</button>
+            </div>
+        </section>
+
+        <!-- PAGE 2: FROZEN (DISNEY) THEME -->
+        <section id="page-frozen" class="theme-page">
+            <!-- Aurora & Ice Sparkles -->
+            <div class="aurora-bg"></div>
+            <div class="ice-sparkles">
+                <span class="sparkle sp1">✦</span>
+                <span class="sparkle sp2">✧</span>
+                <span class="sparkle sp3">✦</span>
+                <span class="sparkle sp4">✧</span>
+                <span class="sparkle sp5">✦</span>
+            </div>
+
+            <!-- Snowflakes -->
+            <div class="snowflakes" aria-hidden="true">
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❄</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❄</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❄</div>
+                <div class="snowflake">❅</div>
+            </div>
+            
+            <div class="frozen-card">
+                <div class="ice-crown">👑❄️</div>
+                
+                <p class="frozen-wish">၆နှစ်သမီးလေး ရင့်ကျက်နေပြီလား။</p>
+                
+                <!-- Direct Reply Message Box (No Email App needed) -->
+                <div class="reply-box">
+                    <h3>💌 ပြန်စာရေးရန် (Reply Message)</h3>
+                    <textarea id="reply-message" rows="4" placeholder="ဒီမှာ စာပြန်ရေးလို့ရပါတယ်..."></textarea>
+                    <button id="send-btn" onclick="sendDirectEmail()" class="btn-frozen">Send Reply ❄️</button>
+                    <p id="mail-status" class="status-note"></p>
+                </div>
+
+                <button class="next-btn frozen-next" onclick="showPage('daisy')">နောက်ဆုံးစာမျက်နှာသို့ ➔</button>
+            </div>
+        </section>
+
+        <!-- PAGE 3: DAISY BIRTHDAY THEME -->
+        <section id="page-daisy" class="theme-page">
+            <div class="daisy-garden">
+                <span class="daisy d1">🌼</span>
+                <span class="daisy d2">🌼</span>
+                <span class="daisy d3">🌼</span>
+                <span class="daisy d4">🌼</span>
+                <span class="daisy d5">🌼</span>
+                <span class="daisy d6">🌼</span>
+            </div>
+
+            <div class="daisy-card">
+                <div class="daisy-header">
+                    <span class="spin-daisy">🌼</span>
+                    <h1>Happy Birthday!</h1>
+                    <span class="spin-daisy">🌼</span>
+                </div>
+                
+                <div class="letter-body">
+                    <p>
+                        “ ၆နှစ်ဝန်းကျင်ကျော်ခင်မင်ခဲ့ပြီး နောက်ထပ်လည်းရေတွက်ချင်ပါသေးတယ်။ 
+                        တကယ်ကို ခက်ခဲတဲ့အချိန်တွေမှာအတူလည်းရှိနေပေးလို့ ဝမ်းသာရပါတယ်။ 
+                        ဒီနှစ်မှာလည်း လက်ဆောင်မပေးနိုင်လို့ ခွင့်လွှတ်ပေးပါဦးနော်။ 
+                        တကယ်ကတော့ surpriseဖြစ်အောင်ပို့ပေးချင်တာပါ။ 
+                        နောက်များမှာတော့ အပြင်မှာလည်းတွေ့ခွင့်ရှိဦးမယ်ဆိုတွေ့ခွင့်ရချင်ပါသေးတယ်။ 
+                        နှစ်တိုင်းဆုတောင်းတွေက ထပ်နေမလား မသိပေမဲ့ ဒီနှစ်မှာလည်းပျော်ရွှင်ပါစေလို့ဆုတောင်းပေးလိုက်ပါတယ်။ “
+                    </p>
+                </div>
+
+                <div class="cake-anim">🎂✨🥂</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
